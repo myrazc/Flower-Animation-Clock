@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body{
+            background-color: rgb(232, 154, 154);
+        }
+        #clock{
+            font-family: Zapfino, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 85px;
+            color:rgb(36, 29, 19);
+            text-align: center;
+            border: 10px;
+            border-color: bisque;
+    
+        }
+        #flower {
+            display: block;
+            margin: -2 auto;
+}
+
+
+    </style>
+
+
+
+    <title>Document</title>
+</head>
+<body>
+    <div class="flower1"> </div>
+    <div class="flower2"> </div>
+    <div class="flower3"> </div>
+    <div class="flower4"> </div>
+    <div class="flower5"> </div>
+    <div class="flower6"> </div>
+    <div class="flower7"> </div>
+    <div class="flower8"> </div>
+    <div class="flower9"> </div>
+    <div class="flower10"> </div>
+    <div class="flower11"> </div>
+    <div class="flower12"> </div>
+    <div class="flower13"> </div>
+    <div class="flower14"> </div>
+    <div class="flower16"> </div>
+    <div class="flower17"> </div>
+    <div class="flower18"> </div>
+    <div class="flower19"> </div>
+    <div class="flower20"> </div>
+    <div class="flower21"> </div>
+    <div class="flower22"> </div>
+    <div class="flower23"> </div>
+
+
+   
+<img id="flower" src="images/flower1.png" alt="Drawing of a flower growing" width="1500" height="860">  
+
+    <div id="clock"> </div>
+
+<script>
+
+    let clock = document.getElementById("clock");
+    let flower = document.getElementById("flower");
+    let drawingNumber = 1;
+
+    
+
+    function update() {
+        let time = new Date();
+
+        let hour = time.getHours();
+        let minute = time.getMinutes();
+        let seconds = time.getSeconds();
+
+        clock.textContent = hour + ":" + minute + ":" + seconds;
+    }
+
+    function nextDrawing() {
+        drawingNumber = drawingNumber + 1;
+
+        if (drawingNumber > 23) {
+            drawingNumber = 1;
+        }
+
+        flower.src = "images/flower" + drawingNumber + ".png";
+    }
+
+    update();
+    setInterval(update, 1000);
+    setInterval(nextDrawing, 1000);
+
+</script>
+
+</body>
+</html>
